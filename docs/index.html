@@ -485,6 +485,22 @@
       .brand span { display: none; }
       .legal { flex-direction: column; }
     }
+    /* ===== Film (promo video) ===== */
+    .film { padding: 24px 0 120px; }
+    .film-head { text-align: center; margin-bottom: 40px; }
+    .film-head .eyebrow { justify-content: center; margin-bottom: 14px; }
+    .film-head p { color: var(--muted); font-size: 1.1rem; margin: 14px auto 0; max-width: 34em; }
+    .film-frame { position: relative; max-width: 1040px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden;
+      background: #2b1a10; border: 1px solid var(--border); box-shadow: 0 40px 90px -40px rgba(43, 26, 16, .55), 0 0 0 8px var(--surface); }
+    .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .film-play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; cursor: pointer;
+      background: radial-gradient(circle at 50% 55%, rgba(43, 26, 16, .05), rgba(43, 26, 16, .35)); transition: opacity .4s var(--ease); }
+    .film-play span { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: var(--green, #7cb350); color: #fff;
+      box-shadow: 0 0 0 10px rgba(255, 255, 255, .22), 0 18px 40px -12px rgba(0, 0, 0, .5); transition: transform .35s var(--ease); }
+    .film-play:hover span { transform: scale(1.08); }
+    .film-play svg { width: 36px; height: 36px; margin-left: 5px; }
+    .film-frame.playing .film-play { opacity: 0; pointer-events: none; }
+    @media (max-width: 640px) { .film { padding: 8px 0 80px; } .film-frame { border-radius: 16px; box-shadow: 0 24px 50px -24px rgba(43, 26, 16, .55), 0 0 0 5px var(--surface); } .film-play span { width: 72px; height: 72px; } }
   </style>
 </head>
 <body>
@@ -539,6 +555,23 @@
         </div>
         <div class="chip c1"><img class="px" src="assets/sprout-icon.png" alt=""><div>Seed → Sprout<small>Session finished</small></div></div>
         <div class="chip c2"><span class="xp">+10 XP</span><div>5-day streak<small>Keep it going</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Film ===== -->
+  <section class="film" id="film">
+    <div class="wrap">
+      <div class="film-head reveal">
+        <div class="eyebrow">Watch the film</div>
+        <h2>kuwaGO in 43 seconds.</h2>
+        <p>Focus, grow, study and collect: see the whole garden come to life.</p>
+      </div>
+      <div class="film-frame reveal" id="filmFrame">
+        <video id="filmVideo" src="assets/promo/kuwago-promo.mp4" poster="assets/promo/kuwago-promo.jpg" controls playsinline preload="none" aria-label="kuwaGO promo video"></video>
+        <button class="film-play" id="filmPlay" type="button" aria-label="Play the kuwaGO promo video">
+          <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span>
+        </button>
       </div>
     </div>
   </section>
@@ -1221,6 +1254,15 @@
   $('comeBack').addEventListener('click', comeBack);
   // Preload every stage image so growth swaps don't flicker.
   STAGES.forEach(s => { new Image().src = `assets/stages/${s}.png`; new Image().src = `assets/stages/${s}-wilted.png`; });
+</script>
+<script>
+  (() => {
+    const frame = document.getElementById("filmFrame"), video = document.getElementById("filmVideo"), btn = document.getElementById("filmPlay");
+    if (!frame || !video || !btn) return;
+    btn.addEventListener("click", () => { video.play().catch(() => {}); });
+    video.addEventListener("play", () => frame.classList.add("playing"));
+    video.addEventListener("ended", () => frame.classList.remove("playing"));
+  })();
 </script>
 </body>
 </html>
